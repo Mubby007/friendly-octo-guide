@@ -1,3 +1,4 @@
+import Sidebar from "@/app/component/Sidebars";
 import LogOut from "@/app/logOut";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -19,13 +20,34 @@ export default async function Page({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center">
-      <h1 className="text-3xl font-bold">
-        Welcome to your Dashboard, {id}!
-      </h1>
-        <div className="absolute top-4 right-4">
-          <LogOut />
+    <div className="min-h-screen bg-gray-900 text-white">
+
+      {/* Dashboard Layout */}
+      <div className="flex h-screen">
+
+        {/* Sidebar */}
+        <Sidebar />
+
+        {/* Main Chat Area */}
+        <div className="flex-1 bg-gray-100 flex flex-col items-center justify-center relative">
+
+          <p className="text-black">
+            Select a chat to start messaging
+          </p>
+
+          <h1 className="text-3xl font-bold text-black mt-4">
+            Welcome, {id}
+          </h1>
+
+          {/* Logout Button */}
+          <div className="absolute top-4 right-4">
+            <LogOut />
+          </div>
+
         </div>
-        </div>
+
+      </div>
+
+    </div>
   );
 }
