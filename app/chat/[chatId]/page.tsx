@@ -6,15 +6,14 @@ import React from "react";
 
 
 interface Props {
-  params: {
-    chatId:  Promise<string>;
-  };
-};
-
+  params: Promise<{
+    chatId: string;
+  }>;
+}
 export default function ChatPage({ params }: Props) {
-  const chatId = React.use(params.chatId)
+  const {chatId} = React.use(params) 
   return (
-    <div className="flex flex-col h-screen bg-amber-50">
+    <div className="flex flex-col h-screen">
       {/* Chat Messages */}
       <MessageWindow chatId={chatId} />
 

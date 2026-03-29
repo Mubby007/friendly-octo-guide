@@ -2,6 +2,8 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import { getMessaging, getToken  } from "firebase/messaging";
+
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -20,4 +22,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+export const messaging = getMessaging(app);
+getToken(messaging, {vapidKey: "BH3VQhi3_ePn0EvIpRY_3g_Bq9AElw_ultYqvbVm7sJT27b0zwM9nJC-qtNZ1Mf8zGYab9v41_M87Du9R4-9gIk	"});
 
