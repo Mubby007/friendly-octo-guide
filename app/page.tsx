@@ -6,8 +6,11 @@ import {
   signInWithEmailAndPassword
 } from "firebase/auth";
 
-import { auth } from "./firebase";
+import { auth, db } from "./firebase";
 import { useRouter } from "next/navigation";
+import { setDoc, doc } from "firebase/firestore";
+
+
 
 export default function Home() {
    const router = useRouter();
@@ -48,18 +51,27 @@ export default function Home() {
         );
 
         alert("Login successful!");
-      } else {
-    userCredential =  await createUserWithEmailAndPassword(
-          auth,
-          formData.email,
-          formData.password
-        );
+      }  else {
+  userCredential = await createUserWithEmailAndPassword(
+    auth,
+    formData.email,
+    formData.password
+  );
 
-        
+  const user = userCredential.user;
 
-        alert("Account created successfully!");
-      }
+  // Save user to Firestore
+  console.log("Saving user to Firestore...");
+  await setDoc(doc(db, "users", user.uid), {
+    name: formData.name,
+    email: formData.email,
+    uid: user.uid,
+    createdAt: new Date()
+  });
+  console.log("User saved");
 
+  alert("Account created successfully!");
+}
       const user = userCredential.user;
       const token = await user.getIdToken();
 
@@ -77,6 +89,8 @@ export default function Home() {
       alert((error as Error).message);
     }
   };
+
+  
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
