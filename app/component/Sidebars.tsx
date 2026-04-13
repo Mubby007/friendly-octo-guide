@@ -51,8 +51,8 @@ function Sidebar() {
   }, [user]);
 
   return (
-    <div className="w-80 bg-white border-r h-screen flex flex-col">
-      <div className="p-4 border-b font-semibold text-lg">
+    <div className="md:w-80 w-50 bg-white border-r h-screen flex flex-col">
+      <div className="md:p-4 p-0 border-b font-semibold text-lg">
         Chats
       </div>
 
